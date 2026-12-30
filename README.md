@@ -1,29 +1,37 @@
-# 📈 Option Pricing Engine & Visualizer
+# Option Pricing: Three Models Compared
 
-A quantitative finance tool built in **Python** to calculate the fair market value of European options. This project combines mathematical finance with a modern web interface to visualize how different market factors (The Greeks) impact option premiums.
+Prices European options with Black-Scholes, a binomial tree and Monte Carlo simulation, using stock data from Yahoo Finance. A Streamlit app lets you switch between the models.
 
-##  Live Dashboard
-The project includes a **Streamlit** web application for real-time Greeks calculation and price sensitivity analysis.
+## Results
 
-##  Key Features
-*   **Black-Scholes Implementation:** Accurate pricing for European Call and Put options.
-*   **Greeks Calculation:** Real-time computation of **Delta, Gamma, Theta, Vega, and Rho** to measure portfolio risk.
-*   **Interactive Visualizations:** Dynamic heatmaps and line charts showing how Volatility ($\sigma$) and Time to Expiry ($T$) affect premiums.
-*   **Sensitivity Analysis:** Understand "What-If" scenarios for different underlying asset prices.
+Spot 100, strike 100, one year, 10% risk-free rate, 20% volatility:
 
-##  Tech Stack
-*   **Language:** Python 3.x
-*   **Mathematics:** NumPy, SciPy (for cumulative distribution functions)
-*   **Web Framework:** Streamlit
-*   **Data Viz:** Matplotlib / Seaborn
+| Model | Call | Put |
+|---|---|---|
+| Black-Scholes | 13.270 | 3.753 |
+| Binomial tree, 1,000 steps | 13.268 | 3.751 |
+| Monte Carlo, 10,000 paths | 13.237 | 3.680 |
 
-##  Project Structure
-*   `option_pricing/`: Core mathematical engine and logic.
-*   `streamlit_app.py`: Interactive dashboard for user input and visualization.
-*   `option_pricing_test.py`: Unit tests to ensure pricing accuracy against market benchmarks.
+The binomial tree lands within 0.003 of the closed-form price. Monte Carlo is further away because of sampling error, and because its paths take one step fewer than the days to maturity.
 
-##  Installation & Usage
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com
-   cd Option-Pricing
+## Run it
+
+```bash
+git clone https://github.com/blackstone070/Option-Pricing.git
+cd Option-Pricing
+pip install numpy scipy pandas matplotlib yfinance streamlit
+streamlit run streamlit_app.py
+```
+
+## Code
+
+| Path | Contents |
+|---|---|
+| `option_pricing/base.py` | Shared model interface |
+| `option_pricing/BlackScholesModel.py` | Closed-form price |
+| `option_pricing/BinomialTreeModel.py` | Binomial tree |
+| `option_pricing/MonteCarloStimulation.py` | Simulated price paths |
+| `option_pricing/ticker.py` | Yahoo Finance data |
+| `streamlit_app.py` | Web interface |
+
+For Greeks and implied volatility, see [BSM_OPTION_PRICING_MODEL](https://github.com/blackstone070/BSM_OPTION_PRICING_MODEL).
